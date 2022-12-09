@@ -12,11 +12,15 @@ Step 2: GitHub actions: Continuous Integration with GitHub Actions:
         1. Create a new repo
         2. push your codes to the new repo
         3. Add the docker token and GitHub encrypted secrets from the project directory Goto `settings` > `secret` > `Actions` > click `New repository secret`
-        4. Create the `techtrends-dockerhub.ymal` in the `.github/workflows/` Might be created automatically when creating the github action.
+        4. Create the `techtrends-dockerhub.ymal` in the `.github/workflows/` Might be created automatically when creating the GitHub action.
         5. Goto `Github Actions` and click on the `create a new workflow yourself` button
 
-![Docker Secret](screenshots/3_ci-github-actions.png "Docker Secret")
-
+![Screenshot (287)](https://user-images.githubusercontent.com/47278559/206715837-aed01f05-7be8-45a7-b530-fd6389555aa9.png)
+![Screenshot (288)](https://user-images.githubusercontent.com/47278559/206715868-719b91cf-3a78-4f4c-b4ba-2aed60c44317.png)
+![Screenshot (289)](https://user-images.githubusercontent.com/47278559/206715940-7de1f774-b5a6-4207-a243-f874e5136e9d.png)
+![Screenshot (290)](https://user-images.githubusercontent.com/47278559/206715965-0f19bfa5-104a-4d28-888d-52e1e029bd24.png)
+![Screenshot (291)](https://user-images.githubusercontent.com/47278559/206716053-4eac69e4-f454-4868-91c8-edca2ca8d29c.png)
+![Screenshot (292)](https://user-images.githubusercontent.com/47278559/206716096-15a43f68-d516-41ab-90e8-c5054f11e46f.png)
 
 Step 3: Kubernetes Declarative Manifests 
 
@@ -28,7 +32,6 @@ Make sure your Oracle VM Box is open
 
         `vagrant up`
 
-![VM box](screenshots/VM_box.PNG "VM Box")
 
 ### SSH into the vagrant box
 ### Note: this command uses the .vagrant folder to identify the details of the vagrant box, you can ls to make sure it is included
@@ -66,6 +69,7 @@ Make sure your Oracle VM Box is open
         kubectl apply -f service.yaml
 
         ```
+![Screenshot (303)](https://user-images.githubusercontent.com/47278559/206717441-47dd1766-0dd8-4539-8e9d-a198693c0400.png)
 
 
 Get all Kubectl namespace:
@@ -75,6 +79,13 @@ Get all Kubectl namespace:
 Get all running pods:
 
         ``` kubectl get po -A ```
+
+![Screenshot (304)](https://user-images.githubusercontent.com/47278559/206717503-20e8a890-2ffc-42a1-ac73-2e7dece44f31.png)
+![Screenshot (305)](https://user-images.githubusercontent.com/47278559/206717534-4136e508-774e-4273-aa65-1d71be65534f.png)
+![Screenshot (306)](https://user-images.githubusercontent.com/47278559/206717558-cb3aed0b-39c2-49c2-b5ea-66b8566199f1.png)
+![Screenshot (307)](https://user-images.githubusercontent.com/47278559/206717624-1c50da93-19a6-410d-b1df-e5d06a41c3a9.png)
+![Screenshot (308)](https://user-images.githubusercontent.com/47278559/206717670-55558061-f515-4b65-ae25-c7e4ce3f2cd0.png)
+
 
 Step 4: Helm Charts
 
@@ -108,6 +119,11 @@ touch argocd-server-nodeport.yaml
 vim argocd-server-nodeport.yaml
 kubectl apply -f argocd-server-nodeport.yaml
 
+
+
+![Screenshot (310)](https://user-images.githubusercontent.com/47278559/206719224-e7d3255c-bea8-4b18-b64e-1e591102b204.png)
+![Screenshot (311)](https://user-images.githubusercontent.com/47278559/206719418-028a3e44-c671-4a39-b116-f216043ab391.png)
+
 To login to argocd:
 
 username: admin
@@ -116,6 +132,7 @@ password: run command
 
 `` kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d; echo ``
 
+![Screenshot (309)](https://user-images.githubusercontent.com/47278559/206719259-e9887995-95cb-4095-8f46-c0d37c17a674.png)
 
 Other possible Kubernetes command options that can be run are as follows:
 
@@ -133,6 +150,8 @@ Other possible Kubernetes command options that can be run are as follows:
         ``kubectl apply -f helm-techtrends-staging.yaml``
 
         ``kubectl apply -f helm-techtrends-prod.yaml``
+
+
 
 Links to useful resources are as follows:
 
